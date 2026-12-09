@@ -45,7 +45,7 @@ async function setup() {
     mouse: mouse,
     constraint: {
       stiffness: 1,
-      damping: 0.1,
+      damping: 0.1
     },
   });
 
@@ -91,7 +91,7 @@ async function setup() {
     Composites.chain(chain, 0, 0, 0, 0, {
       length: spacing,
       stiffness: 1,
-      damping: 0.1,
+      damping: 0.1
     });
 
     chains.push(chain);
