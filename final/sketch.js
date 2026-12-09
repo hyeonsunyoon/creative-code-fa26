@@ -6,10 +6,11 @@ let Engine = Matter.Engine,
   MouseConstraint = Matter.MouseConstraint;
 
 let video;
+let vWidth = 640;
+let vHeight = 480;
 let handPose;
 let hands = [];
-let isPinching = false;
-let pinchDist = 15;
+let pinchDist = 20;
 
 let engine;
 let chains = [];
@@ -22,17 +23,17 @@ let beadNumY;
 let mouse, mouseConstraint;
 
 async function setup() {
-  let canvas = createCanvas(600, 400);
+  let canvas = createCanvas(vWidth, vHeight);
 
   video = createCapture(VIDEO, { flipped: true });
-  video.size(600, 400);
+  video.size(vWidth, vHeight);
   video.hide();
 
   handPose = await ml5.handPose();
   handPose.detectStart(video, gotHands);
 
   img = await loadImage("landscape.jpeg");
-  img.resize(400, 400);
+  img.resize(vHeight, vHeight);
 
   img.loadPixels();
 
@@ -51,7 +52,7 @@ async function setup() {
   let spacing = beadR * 2;
 
   beadNumX = floor(width / spacing);
-  beadNumY = floor(height / spacing);
+  beadNumY = floor(height / spacing) - 1;
 
   for (let j = 0; j < beadNumX; j++) {
     let beads = [];
@@ -147,14 +148,11 @@ function handUpdate() {
     mouse.position.y = pinchY;
 
     if (d < pinchDist) {
-      isPinching = true;
       mouse.button = 0;
     } else {
-      isPinching = false;
       mouse.button = -1;
     }
   } else {
-    isPinching = false;
     mouse.button = -1;
   }
 }
